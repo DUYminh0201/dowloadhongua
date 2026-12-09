@@ -1,0 +1,158 @@
+Third-party software in Hongguo Downloader
+==========================================
+
+The app is built on Microsoft .NET and the Windows App SDK. The player decodes episodes with FFmpeg, through
+FFmpegInteropX, and ships the Microsoft Visual C++ runtime they need. The download helper (the engine folder) is a
+.NET program with our own media core, written in Rust with the open-source parts listed below; it decodes ByteVC2 with
+VVdeC. Convert to H.264 and Merge into one file, in the Library, run our own FFmpeg (the convert folder). Their
+licences are in the "licenses" folder beside this file.
+
+
+FFmpeg 8.1.2
+------------
+Files: avcodec-62.dll, avfilter-11.dll, avformat-62.dll, avutil-60.dll, swresample-6.dll, swscale-9.dll
+
+This software uses libraries from the FFmpeg project (https://ffmpeg.org) under the GNU Lesser General Public
+License, version 2.1 or later (licenses\FFmpeg-LGPL-2.1.txt). FFmpeg is a trademark of Fabrice Bellard, originator of
+the FFmpeg project. We do not own FFmpeg; its copyright holders are listed in its source code.
+
+These DLLs are our own build of FFmpeg n8.1.2 (git commit 38b88335f99e76ed89ff3c93f877fdefce736c13), made with the
+build script of FFmpegInteropX (release/v2.1, commit 841fc8e79346a235906f1dbd45be53034b2e2f52). They contain the HEVC,
+H.264, AAC and VVC decoders, the MP4 reader, and Direct3D 11 decoding for HEVC and H.264; VVC decodes in software.
+There are no encoders, and the build is LGPL 2.1 or later. ByteVC2 is not in these DLLs: the download helper decodes
+it with VVdeC (in engine\hongguo_core.dll) and makes an H.264 copy for the player with Windows' own encoder (Media
+Foundation).
+
+Our change is the build script's option list (third_party\ffmpeg\FFmpegConfig.patch).
+
+Source code of FFmpeg, our changes and how we built it: the file FFmpeg-8.1.2-source.zip, on the same page as this
+app's installer: https://github.com/M4St3r0/hongguo-downloader/releases (the release of the version you have).
+
+You may replace the six DLLs above with your own build of FFmpeg 8.1 under the same file names: the player loads
+the copies beside the app.
+
+
+Our own FFmpeg, for the Library (GPL)
+-------------------------------------
+Files: convert\ffmpeg.exe and convert\ffprobe.exe, with convert\LICENSE.txt, convert\NOTICE.txt and convert\licenses
+
+Convert to H.264 and Merge into one file, in the Library, run a second FFmpeg: our own minimal build of FFmpeg 8.1
+with the x264 and x265 encoders and the H.264 and HEVC encoders of NVIDIA, Intel and AMD graphics cards (through
+nv-codec-headers, libvpl and the AMF headers), from fixed versions of their sources. It is a separate program that the
+app starts; it is not linked into the app. It is licensed under the GNU General Public License, version 2 or later
+(convert\LICENSE.txt); the licences of the parts it was built from are in convert\licenses. FFmpeg is a trademark of
+Fabrice Bellard, originator of the FFmpeg project. You may replace convert\'s ffmpeg.exe and ffprobe.exe with your own
+build.
+
+Source code of this FFmpeg, its parts and how we built it: the file Convert-FFmpeg-source.zip, on the same page as this
+app's installer: https://github.com/M4St3r0/hongguo-downloader/releases (the release of the version you have). Our
+written offer: for at least three years after we last ship this version of the app, we will send that source to
+anyone who asks, for no more than our cost of sending it. Write to support@hongguodownloader.com.
+
+
+FFmpegInteropX 2.1.0
+--------------------
+Files: FFmpegInteropX.dll, FFmpegInteropX.DotNet.dll
+
+https://github.com/ffmpeginteropx/FFmpegInteropX
+Licensed under the Apache License, Version 2.0 (licenses\FFmpegInteropX-Apache-2.0.txt).
+
+
+Microsoft Visual C++ runtime 14.51
+----------------------------------
+Files: concrt140.dll, msvcp140.dll, vcruntime140.dll, vcruntime140_1.dll (64-bit Intel and AMD only), and
+engine\vcruntime140.dll and engine\vcruntime140_1.dll, which the download helper's media core needs
+
+(c) Microsoft Corporation. Microsoft's redistributable files, shipped unmodified under the Visual Studio licence
+terms.
+
+
+Microsoft .NET 10
+-----------------
+Files: the .NET runtime beside the app (coreclr.dll, clrjit.dll, clrgc.dll, clrgcexp.dll, hostfxr.dll,
+hostpolicy.dll, msquic.dll, mscordaccore*.dll, mscordbi.dll, mscorrc.dll, clretwrc.dll, marshal.dll, netstandard.dll,
+mscorlib.dll, WindowsBase.dll, System.*.dll and the Microsoft.*.dll files that come with .NET), including
+System.Security.Cryptography.ProtectedData.dll; and engine\hongguo-engine.exe, the download helper, which has the same
+.NET runtime (10.0.12) and ProtectedData built in
+
+Copyright (c) .NET Foundation and Contributors. Licensed under the MIT License (licenses\MIT.txt). .NET's own
+third-party notices: licenses\NETCore-10.0.12-THIRD-PARTY-NOTICES.txt, and for any later version
+https://github.com/dotnet/runtime/blob/main/THIRD-PARTY-NOTICES.TXT
+
+
+C#/WinRT
+--------
+Files: WinRT.Runtime.dll
+
+Copyright (c) Microsoft Corporation. Licensed under the MIT License (licenses\MIT.txt).
+
+
+Windows App SDK 2.5.1 and the Windows SDK
+-----------------------------------------
+Files: the Windows App SDK and WinUI files beside the app (Microsoft.WindowsAppRuntime*.dll, Microsoft.UI*.dll,
+Microsoft.Windows*.dll, Microsoft.Graphics*.dll, Microsoft.Web.WebView2*.dll, WebView2Loader.dll, onnxruntime.dll,
+WinUIEdit.dll, dcompi.dll, dwmcorei.dll, wuceffectsi.dll, SessionHandleIPCProxyStub.dll, and their .pri and .winmd
+files), and Microsoft.Windows.SDK.NET.dll
+
+(c) Microsoft Corporation. Microsoft's redistributable files, shipped unmodified under the Microsoft Software License
+Terms for the Windows App SDK and the Windows SDK.
+
+
+Windows Community Toolkit 8.2
+-----------------------------
+Files: CommunityToolkit.Common.dll, CommunityToolkit.WinUI.Controls.Segmented.dll,
+CommunityToolkit.WinUI.Controls.SettingsControls.dll, CommunityToolkit.WinUI.Extensions.dll,
+CommunityToolkit.WinUI.Helpers.dll, CommunityToolkit.WinUI.Triggers.dll
+
+Copyright (c) .NET Foundation and Contributors. Licensed under the MIT License (licenses\MIT.txt).
+
+
+Velopack 1.2.161
+----------------
+Files: Velopack.dll, and the installer and updater programs Velopack makes for this app
+
+Copyright (c) 2021 Caelan Sayler. Copyright (c) 2024 Velopack Ltd. Licensed under the MIT License (licenses\MIT.txt).
+
+
+Bouncy Castle 2.7.0
+-------------------
+Files: BouncyCastle.Cryptography.dll, and a copy built into engine\hongguo-engine.exe
+
+Copyright (c) 2000-2026 The Legion of the Bouncy Castle Inc. (https://www.bouncycastle.org). Licensed under the MIT
+License (licenses\MIT.txt).
+
+
+The download helper's media core
+--------------------------------
+Files: engine\hongguo_core.dll, our own code (in Rust), with these open-source parts built in
+
+Under the Apache License, Version 2.0 (licenses\Apache-2.0.txt), which each of these offers: adler2 2.0.1, aes 0.9.4,
+base64 0.23.1, block-buffer 0.12.1, cfg-if 1.0.5, chacha20 0.10.2, chrono 0.4.45, cipher 0.5.2, const-oid 0.10.3,
+cpubits 0.1.1, cpufeatures 0.3.1, crc32fast 1.5.6, crypto-common 0.2.2, ctr 0.10.1, digest 0.11.3, flate2 1.1.11,
+getrandom 0.4.3, hex 0.4.3, hybrid-array 0.4.15, inout 0.2.6, itoa 1.0.19, lock_api 0.5.0, log 0.4.35, md-5 0.11.0,
+miniz_oxide 0.9.1, num-traits 0.2.19, parking_lot 0.13.0, parking_lot_core 0.10.0, rand 0.10.4, rand_core 0.10.1,
+scopeguard 1.2.0, serde 1.0.229, serde_core 1.0.229, serde_json 1.0.154, sha1 0.11.0, sha2 0.11.1, sm3 0.5.0,
+smallvec 1.16.6, thiserror 2.0.21, typenum 1.20.1, windows 0.62.2, windows-collections 0.3.2, windows-core 0.62.2,
+windows-future 0.3.2, windows-link 0.2.1, windows-numerics 0.3.1, windows-result 0.4.1, windows-strings 0.5.1 and
+windows-threading 0.2.1.
+
+Under the MIT License (licenses\MIT.txt):
+- simd-adler32 0.3.10: Copyright (c) [2021] [Marvin Countryman]
+- zmij 1.0.23, by David Tolnay, a port of Victor Zverovich's Zmij: Copyright (c) 2025 Victor Zverovich
+
+memchr 2.8.3, under the Unlicense, which puts it in the public domain.
+
+jpeg-encoder 0.7.1, under the MIT License (licenses\jpeg-encoder-MIT.txt, with its copyright line); its parts based
+on the Independent JPEG Group's code are also under the IJG licence (licenses\IJG.txt).
+This software is based in part on the work of the Independent JPEG Group.
+
+
+VVdeC 3.2.1
+-----------
+Files: built into engine\hongguo_core.dll
+
+The Fraunhofer Versatile Video Decoder (https://github.com/fraunhoferhhi/vvdec), with which the download helper
+decodes ByteVC2. Licensed under the Clear BSD License (licenses\BSD-3-Clause-Clear.txt, with its copyright line); its
+authors are listed in licenses\VVdeC-AUTHORS.txt. It includes code from the VVC Test Model (VTM) reference software,
+under the BSD 3-Clause License (licenses\BSD-3-Clause-VTM.txt), and SIMDe, under the MIT License
+(licenses\SIMDe-COPYING.txt, with its copyright line).

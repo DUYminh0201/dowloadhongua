@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+<metadata>
+<id>HongguoWinUI</id>
+<title>Hongguo Downloader</title>
+<description>Hongguo Downloader</description>
+<authors>HongguoWinUI</authors>
+<version>2.0.17</version>
+<channel>win</channel>
+<mainExe>HongguoWinUI.exe</mainExe>
+<os>win</os>
+<rid>win-x64</rid>
+<shortcutLocations>Desktop,StartMenuRoot</shortcutLocations>
+<shortcutAumid>velopack.HongguoWinUI</shortcutAumid>
+<releaseNotes><![CDATA[
+Browse channels, actor pages, covers that always show, and Ranking in clear English.
+
+- Covers now show on every PC, including ones without Windows' HEVC video extension.
+- Covers show whole: their top and bottom are no longer cut, even with a larger Windows text size.
+- Merge into one file now finishes for series whose episodes were encoded differently, instead of failing at the join.
+- H.264 copies now go in their own H264 folder instead of beside the originals; older copies move there by themselves.
+- New in Settings: Override the original makes each episode itself H.264, with no second copy.
+- The right-click menu's highlight now fits the menu's rounded shape.
+- Share links from the Hongguo comic-drama app (kylin.hainanyuyue.com) now open in Link.
+- Ranking's two new charts, Most anticipated and Most followed, its genre and month boards, and every card's number now read in English.
+- Charts with many boards now show their genres or months in one menu that fits the window.
+- Switching charts no longer gets stuck on a board the new chart doesn't have.
+- Ranking's chart tabs no longer run off the edge: on smaller windows they wrap into even rows.
+- Ranking now sorts its charts by kind: Featured, Live action, Comic, AI drama, Collections and Actors.
+- Every Browse filter now reads in English.
+- Browse's Status filter now works: Completed and Ongoing each show their own dramas.
+- The series window keeps its star rating once its details load.
+- The series window now shows who stars in it, and more dramas like it.
+- Click an actor's name, or a person in Ranking's Actors charts, to see their profile and their dramas.
+- Browse now has channels beside the catalog: For you, Live action, Comic, Discover, Live picks and Comic picks.
+- Browse now shows trending searches.
+
+]]></releaseNotes>
+<releaseNotesHtml><![CDATA[
+<p>Browse channels, actor pages, covers that always show, and Ranking in clear English.</p>
+<ul>
+<li>Covers now show on every PC, including ones without Windows' HEVC video extension.</li>
+<li>Covers show whole: their top and bottom are no longer cut, even with a larger Windows text size.</li>
+<li>Merge into one file now finishes for series whose episodes were encoded differently, instead of failing at the join.</li>
+<li>H.264 copies now go in their own H264 folder instead of beside the originals; older copies move there by themselves.</li>
+<li>New in Settings: Override the original makes each episode itself H.264, with no second copy.</li>
+<li>The right-click menu's highlight now fits the menu's rounded shape.</li>
+<li>Share links from the Hongguo comic-drama app (kylin.hainanyuyue.com) now open in Link.</li>
+<li>Ranking's two new charts, Most anticipated and Most followed, its genre and month boards, and every card's number now read in English.</li>
+<li>Charts with many boards now show their genres or months in one menu that fits the window.</li>
+<li>Switching charts no longer gets stuck on a board the new chart doesn't have.</li>
+<li>Ranking's chart tabs no longer run off the edge: on smaller windows they wrap into even rows.</li>
+<li>Ranking now sorts its charts by kind: Featured, Live action, Comic, AI drama, Collections and Actors.</li>
+<li>Every Browse filter now reads in English.</li>
+<li>Browse's Status filter now works: Completed and Ongoing each show their own dramas.</li>
+<li>The series window keeps its star rating once its details load.</li>
+<li>The series window now shows who stars in it, and more dramas like it.</li>
+<li>Click an actor's name, or a person in Ranking's Actors charts, to see their profile and their dramas.</li>
+<li>Browse now has channels beside the catalog: For you, Live action, Comic, Discover, Live picks and Comic picks.</li>
+<li>Browse now shows trending searches.</li>
+</ul>
+
+]]></releaseNotesHtml>
+<machineArchitecture>x64</machineArchitecture>
+</metadata>
+</package>

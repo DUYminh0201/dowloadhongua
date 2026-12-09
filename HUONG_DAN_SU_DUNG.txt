@@ -1,0 +1,15 @@
+# HƯỚNG DẪN SỬ DỤNG - HONGGUO DOWNLOADER v2.0.17 (BẢN VIP VIỆT HÓA)
+
+1. LƯU Ý QUAN TRỌNG KHI GIẢI NÉN TRÊN MÁY TÍNH MỚI:
+   - Phải GIẢI NÉN TOÀN BỘ FILE ZIP ra một thư mục trên máy tính (tuyệt đối không chạy trực tiếp bên trong WinRAR/7-Zip và không copy lẻ 1 file .exe ra ngoài).
+   - Nên đặt thư mục giải nén ở đường dẫn TIẾNG VIỆT KHÔNG DẤU (ví dụ: D:\HongguoVIP hoặc C:\HongguoVIP).
+
+2. KHỞI CHẠY PHẦN MỀM:
+   - Cách 1 (Khuyên dùng trên máy mới): Bấm đúp vào file "Mo_Hongguo_VIP.bat" (tự động gỡ chặn Windows SmartScreen / Zone.Identifier cho toàn bộ file và mở app mượt mà ngay lập tức).
+   - Cách 2: Mở file "Hongguo Downloader.exe" hoặc "current\HongguoWinUI.exe".
+   - Nếu muốn tạo biểu tượng ngoài màn hình Desktop: Chuột phải vào "current\HongguoWinUI.exe" -> chọn Send to -> Desktop (create shortcut).
+
+3. KÍCH HOẠT BẢN QUYỀN (VIP):
+   - Bấm vào mục Tài khoản / Account ở góc dưới bên trái giao diện.
+   - Dán mã License Key được cấp vào ô nhập key rồi bấm "Kích hoạt".
+   - Phần mềm kết nối xác thực máy chủ VIP và mở khóa toàn bộ tính năng tải phim không giới hạn (đã khóa tự động cập nhật để không bao giờ mất bản quyền hay Việt hóa).

@@ -1,0 +1,26 @@
+Hongguo Downloader: the FFmpeg in this "convert" folder
+=======================================================
+
+Convert to H.264 and Merge into one file (in the Library) run the FFmpeg in this folder: ffmpeg.exe and ffprobe.exe.
+They are separate programs that the app starts when you convert or merge a series; they are not linked into the app.
+
+This is our own minimal build of FFmpeg 8.1, made with x264 (the H.264 encoder by the VideoLAN project), x265 (the
+HEVC encoder by MulticoreWare) and the H.264 and HEVC encoders of NVIDIA, Intel and AMD graphics cards (through
+nv-codec-headers, libvpl and the AMF headers), from fixed versions of their sources. Built with x264 and x265, it is
+licensed under the GNU General Public License, version 2 or later:
+the full text is LICENSE.txt in this folder, and the licences of the other parts it was built from are in the
+"licenses" folder beside it. "ffmpeg -version" prints the exact version. FFmpeg is a trademark of Fabrice Bellard,
+originator of the FFmpeg project. We do not own FFmpeg, x264 or x265; their copyright holders are listed in their source
+code.
+
+Source code: the complete corresponding source of this build (FFmpeg, x264, x265, nv-codec-headers, the AMF headers,
+libvpl, and our build script with the exact versions it used) is the file Convert-FFmpeg-source.zip, on the same page as this
+app's installer: https://github.com/M4St3r0/hongguo-downloader/releases (the release of the version you have).
+
+Our written offer: for at least three years after we last ship this version of the app, we will send the complete
+corresponding source code of this FFmpeg build to anyone who asks, for no more than our cost of sending it. Write to
+support@hongguodownloader.com.
+
+You may replace this folder's FFmpeg with your own build: the app runs whatever ffmpeg.exe and ffprobe.exe are here.
+
+This FFmpeg comes with no warranty, to the extent permitted by law.
